@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Esparkle Jewelry — Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ====== Layout fixes & base ====== */
+    html,body{overflow-x:hidden;width:100%;}
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,Arial;
+      background:#fff5fa;
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-bottom:60px;
+    }
+
+    /* ====== Header ====== */
+    header{
+      position:sticky;top:0;background:linear-gradient(90deg,#ffc2df,#ff99cc);
+      display:flex;align-items:center;justify-content:space-between;padding:18px 24px;z-index:40;
+      box-shadow:0 6px 20px rgba(255,77,166,0.06);
+    }
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo-badge{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#fff,#ffd9ed);display:flex;align-items:center;justify-content:center;font-weight:800;color:#ff3b8b}
+    h1.logo{margin:0;font-size:20px;color:#fff;font-weight:700}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:rgba(255,255,255,0.95);text-decoration:none;font-weight:600}
+    nav a.active{text-decoration:underline}
+    .header-right{display:flex;gap:12px;align-items:center}
+    .search{padding:8px 12px;border-radius:999px;border:none;min-width:180px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    .cart-float{background:#ff4da6;color:white;border:none;padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700;box-shadow:0 12px 30px rgba(255,77,166,0.12)}
+
+    /* ====== Hero ====== */
+    .hero{
+      max-width:1200px;margin:18px auto;background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.6));
+      border-radius:18px;padding:28px;display:flex;gap:18px;align-items:center;justify-content:space-between;
+      box-shadow:0 18px 50px rgba(255,77,166,0.06);
+    }
+    .hero h2{margin:0;font-size:34px;color:#ff2d83;font-family:inherit}
+    .hero p{margin:6px 0;color:#6b6b6b}
+
+    /* ====== Sections & Grid ====== */
+    .container{max-width:1200px;margin:0 auto;padding:0 18px}
+    .section-title{text-align:center;font-size:30px;margin:28px 0 6px;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:18px}
+    .card{background:white;border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,0.06);display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s}
+    .card:hover{transform:translateY(-6px)}
+    .card img{width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+    .card h4{margin:0 0 6px;font-size:16px}
+    .card .price{font-weight:700}
+    .card .card-actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+    .btn{background:#ff4da6;color:white;padding:10px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+    .btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:#333}
+
+    /* ====== Cart drawer ====== */
+    #cartDrawer{position:fixed;right:-420px;top:0;width:420px;height:100vh;background:#fff;border-left:1px solid rgba(0,0,0,0.04);box-shadow:-30px 0 60px rgba(0,0,0,0.12);padding:18px;transition:right .32s;z-index:70;overflow:auto}
+    #cartDrawer.open{right:0}
+    .cart-item{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(0,0,0,0.04)}
+    .cart-item img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+    .cart-controls{display:flex;gap:6px;align-items:center}
+    .qty-btn{padding:6px 8px;border-radius:8px;border:1px solid #eee;background:transparent;cursor:pointer}
+
+    /* ====== Modal preview ====== */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;z-index:90;padding:20px}
+    .modal{background:white;border-radius:14px;max-width:900px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:18px}
+    .modal img{width:100%;height:420px;object-fit:cover;border-radius:10px}
+    .modal h3{margin:0}
+    .modal .desc{color:#666;margin:10px 0}
+    .modal .modal-actions{display:flex;gap:12px;align-items:center;margin-top:12px}
+    .modal .qty{display:flex;gap:8px;align-items:center}
+
+    /* ====== Checkout page ====== */
+    .checkout{max-width:900px;margin:18px auto;padding:18px;background:white;border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,0.06)}
+    .checkout h2{margin-top:0}
+    .form-row{display:flex;gap:12px}
+    .form-row input, .form-row textarea{flex:1;padding:10px;border-radius:8px;border:1px solid #eee}
+    label{display:block;margin:8px 0;font-weight:600;color:#444}
+
+    /* ====== Responsive tweaks ====== */
+    @media (max-width:1000px){ .hero{flex-direction:column;text-align:left}.modal{grid-template-columns:1fr}.modal img{height:300px} #cartDrawer{width:92%} }
+    @media (max-width:520px){ .grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))} .hero{padding:28px} .modal img{height:220px} }
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <div class="logo-badge">E</div>
+      <h1 class="logo">Esparkle Jewelry</h1>
+    </div>
+
+    <nav>
+      <a href="#home" data-route="home" class="navlink">Home</a>
+      <a href="#necklaces" data-route="necklaces" class="navlink">Necklaces</a>
+      <a href="#earrings" data-route="earrings" class="navlink">Earrings</a>
+      <a href="#bracelets" data-route="bracelets" class="navlink">Bracelets</a>
+      <a href="#hampers" data-route="hampers" class="navlink">Hampers</a>
+    </nav>
+
+    <div class="header-right">
+      <input id="searchInput" class="search" placeholder="Search products..." />
+      <button id="openCartBtn" class="cart-float">Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <!-- APP -->
+  <main id="app" class="container" style="margin-top:20px"></main>
+
+  <!-- CART DRAWER -->
+  <aside id="cartDrawer" aria-hidden="true">
+    <h3>Your cart</h3>
+    <div id="cartItemsList"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+      <strong>Total</strong>
+      <strong id="cartTotal">₹0</strong>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn" id="checkoutBtn">Checkout</button>
+      <button class="btn ghost" id="clearCartBtn">Clear</button>
+    </div>
+  </aside>
+
+  <!-- PRODUCT MODAL -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-hidden="true">
+    <div class="modal" role="document">
+      <div>
+        <img id="modalImg" src="" alt="">
+      </div>
+      <div>
+        <h3 id="modalTitle"></h3>
+        <div class="desc" id="modalDesc"></div>
+        <div style="font-weight:800;font-size:18px" id="modalPrice">₹0</div>
+        <div class="modal-actions">
+          <div class="qty">
+            <button class="qty-btn" id="modalQtyMinus">−</button>
+            <div id="modalQty" style="min-width:30px;text-align:center">1</div>
+            <button class="qty-btn" id="modalQtyPlus">+</button>
+          </div>
+          <button class="btn" id="modalAddBtn">Add to cart</button>
+          <button class="btn ghost" id="modalCloseBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ------------------ Data (products) ------------------ */
+/* ids must be unique */
+const PRODUCTS = [
+  {id:'n1',category:'necklaces',name:'The cherry necklace',price:149,img:'images/red_cherry.jpg',desc:'Cute cherry pendant on a delicate chain.'},
+  {id:'n2',category:'necklaces',name:'The red heart necklace',price:149,img:'images/red_heart.jpg',desc:'A tiny red heart for everyday love.'},
+  {id:'n3',category:'necklaces',name:'Big Starfish Necklace',price:179,img:'images/big_starfish.jpg',desc:'Beachy starfish charm necklace.'},
+  {id:'n4',category:'necklaces',name:'The Sun Necklace',price:149,img:'images/sun.jpg',desc:'Sunshine pendant to brighten your day.'},
+  {id:'n5',category:'necklaces',name:'The Hello Kitty Necklace',price:179,img:'images/hk_necklace.jpg',desc:'Playful Hello Kitty pendant.'},
+
+  {id:'e1',category:'earrings',name:'The starfish Earrings',price:129,img:'images/starfish.jpg',desc:'Small starfish studs.'},
+  {id:'e2',category:'earrings',name:'Openable heart earrings',price:129,img:'images/openable_heart.jpg',desc:'Charming tiny heart studs that open.'},
+  {id:'e3',category:'earrings',name:'Flower layer earrings',price:99,img:'images/flower_earrings.jpg',desc:'Layered floral studs.'},
+  {id:'e4',category:'earrings',name:'Blush bow earrings',price:99,img:'images/blush_bow.jpg',desc:'Soft blush bow earrings.'},
+  {id:'e5',category:'earrings',name:'White bow earrings',price:119,img:'images/white_bow.jpg',desc:'Classic white bow studs.'},
+
+  {id:'b1',category:'bracelets',name:'Hello kitty bracelets',price:99,img:'images/hk_bracelet.jpg',desc:'Cute bracelet with Hello Kitty.'},
+  {id:'b2',category:'bracelets',name:'Rapunzel bracelets',price:99,img:'images/rapunzel.jpg',desc:'Fairytale-inspired bracelet.'},
+  {id:'b3',category:'bracelets',name:'Cinnamon roll bracelets',price:119,img:'images/Cinnamon_roll.jpg',desc:'Sweet cinnamon roll charm.'},
+  {id:'b4',category:'bracelets',name:'Evil eye bracelets',price:99,img:'images/Evileye_bracelet.jpg',desc:'Protective evil-eye bead bracelet.'},
+  {id:'b5',category:'bracelets',name:'Heart bracelets',price:99,img:'images/heart_bracelet.jpg',desc:'Tiny heart linked bracelet.'},
+
+  {id:'h1',category:'hampers',name:'Hamper 1',price:489,img:'images/Hamper1.jpg',desc:'Gift hamper with curated pieces.'},
+  {id:'h2',category:'hampers',name:'Hamper 2',price:199,img:'images/Hamper2.jpg',desc:'Small surprise hamper.'},
+  {id:'h3',category:'hampers',name:'Hamper 3',price:299,img:'images/Hamper3.jpg',desc:'Medium gift hamper.'},
+  {id:'h4',category:'hampers',name:'Hamper 4',price:499,img:'images/Hamper4.jpg',desc:'Luxury hamper box.'}
+];
+
+/* ------------------ Cart (localStorage) ------------------ */
+let CART = JSON.parse(localStorage.getItem('esparkle_cart')||'{}'); // {productId:{product,qty}}
+
+function saveCart(){ localStorage.setItem('esparkle_cart', JSON.stringify(CART)); }
+function cartCount(){ return Object.values(CART).reduce((s,it)=>s+it.qty,0); }
+function cartTotal(){ return Object.values(CART).reduce((s,it)=>s + it.qty*it.product.price,0); }
+
+/* ------------------ DOM refs ------------------ */
+const app = document.getElementById('app');
+const cartDrawer = document.getElementById('cartDrawer');
+const cartCountSpan = document.getElementById('cartCount');
+const cartItemsList = document.getElementById('cartItemsList');
+const cartTotalEl = document.getElementById('cartTotal');
+const openCartBtn = document.getElementById('openCartBtn');
+const clearCartBtn = document.getElementById('clearCartBtn');
+const checkoutBtn = document.getElementById('checkoutBtn');
+const searchInput = document.getElementById('searchInput');
+
+/* Modal refs */
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modalImg = document.getElementById('modalImg');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const modalPrice = document.getElementById('modalPrice');
+const modalQty = document.getElementById('modalQty');
+const modalQtyPlus = document.getElementById('modalQtyPlus');
+const modalQtyMinus = document.getElementById('modalQtyMinus');
+const modalAddBtn = document.getElementById('modalAddBtn');
+const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+let modalState = {id:null, qty:1};
+
+/* ------------------ Routing & Render ------------------ */
+function routeFromHash(){
+  const h = location.hash.replace('#','') || 'home';
+  return h;
+}
+
+function setActiveNav(route){
+  document.querySelectorAll('.navlink').forEach(a=>{
+    a.classList.toggle('active', a.dataset.route === route);
+  });
+}
+
+function render(){
+  const route = routeFromHash();
+  setActiveNav(route);
+  const q = searchInput.value.trim().toLowerCase();
+
+  if(route === 'home' || route === ''){
+    renderHome(q);
+  } else if(['necklaces','earrings','bracelets','hampers'].includes(route)){
+    renderCategory(route, q);
+  } else if(route === 'checkout'){
+    renderCheckout();
+  } else {
+    renderHome(q);
+  }
+}
+
+/* Home view (hero + featured by category) */
+function renderHome(q=''){
+  app.innerHTML = `
+    <section class="hero">
+      <div>
+        <h2>Shine With Esparkle ✨</h2>
+        <p>Affordable • Cute • Handmade — curated jewelry for every day.</p>
+        <div style="margin-top:14px">
+          <button class="btn" onclick="location.hash='necklaces'">Shop Necklaces</button>
+          <button class="btn ghost" onclick="location.hash='hampers'">Hampers</button>
+        </div>
+      </div>
+      <div style="width:40%"></div>
+    </section>
+    <div class="section-title">Featured</div>
+    <div class="grid" id="featuredGrid"></div>
+  `;
+  // pick first 8 products or filtered by search
+  const featured = PRODUCTS.filter(p => q ? p.name.toLowerCase().includes(q) : true).slice(0,8);
+  document.getElementById('featuredGrid').innerHTML = featured.map(p => renderCardHtml(p)).join('');
+  attachCardEvents();
+}
+
+/* Category view */
+function renderCategory(cat, q=''){
+  const list = PRODUCTS.filter(p=>p.category===cat && (!q || p.name.toLowerCase().includes(q)));
+  app.innerHTML = `<div class="section-title">${capitalize(cat)}</div><div class="grid" id="categoryGrid">${list.map(p=>renderCardHtml(p)).join('')}</div>`;
+  attachCardEvents();
+}
+
+/* Product card HTML */
+function renderCardHtml(p){
+  return `
+    <div class="card" data-id="${p.id}">
+      <img src="${p.img}" alt="${escapeHtml(p.name)}" loading="lazy">
+      <div>
+        <h4>${escapeHtml(p.name)}</h4>
+        <div class="small-muted">${escapeHtml(p.desc)}</div>
+      </div>
+      <div class="card-actions">
+        <div class="price">₹${p.price}</div>
+        <div>
+          <button class="btn" onclick="openModal('${p.id}', event)">Preview</button>
+          <button class="btn ghost" onclick="addToCartQuick('${p.id}', event)">Add</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* attach click events for cards (Preview/Open) - after render */
+function attachCardEvents(){
+  document.querySelectorAll('.card').forEach(el=>{
+    // open details by clicking image or title (optional)
+    const id = el.dataset.id;
+    el.querySelector('img')?.addEventListener('click', ()=> openModal(id));
+    el.querySelector('h4')?.addEventListener('click', ()=> openModal(id));
+  });
+}
+
+/* ------------------ Modal (preview) ------------------ */
+function openModal(id, ev){
+  ev?.stopPropagation?.();
+  const p = PRODUCTS.find(x=>x.id===id); if(!p) return;
+  modalState.id = id; modalState.qty = 1;
+  modalImg.src = p.img;
+  modalTitle.textContent = p.name;
+  modalDesc.textContent = p.desc;
+  modalPrice.textContent = '₹' + p.price;
+  modalQty.textContent = '1';
+  modalBackdrop.style.display = 'flex';
+  modalBackdrop.setAttribute('aria-hidden','false');
+}
+
+modalCloseBtn.addEventListener('click', closeModal);
+modalBackdrop.addEventListener('click', (e)=> { if(e.target===modalBackdrop) closeModal(); });
+modalQtyPlus.addEventListener('click', ()=> { modalState.qty++; modalQty.textContent = modalState.qty; });
+modalQtyMinus.addEventListener('click', ()=> { if(modalState.qty>1) { modalState.qty--; modalQty.textContent = modalState.qty; }});
+modalAddBtn.addEventListener('click', ()=> {
+  if(!modalState.id) return;
+  const p = PRODUCTS.find(x=>x.id===modalState.id);
+  addToCart(p.id, modalState.qty);
+  closeModal();
+});
+
+function closeModal(){
+  modalBackdrop.style.display = 'none';
+  modalBackdrop.setAttribute('aria-hidden','true');
+  modalState = {id:null, qty:1};
+}
+
+/* ------------------ Cart functions ------------------ */
+function addToCart(id, qty=1){
+  const product = PRODUCTS.find(p=>p.id===id);
+  if(!product) return;
+  if(CART[id]) CART[id].qty += qty;
+  else CART[id] = { product, qty };
+  saveCart();
+  renderCartDrawer();
+  showCartBriefToast(product.name + ' added');
+}
+
+function addToCartQuick(id, ev){
+  ev?.stopPropagation?.();
+  addToCart(id,1);
+}
+
+function changeQty(id, delta){
+  if(!CART[id]) return;
+  CART[id].qty += delta;
+  if(CART[id].qty <= 0) delete CART[id];
+  saveCart(); renderCartDrawer();
+}
+
+function removeFromCart(id){
+  delete CART[id]; saveCart(); renderCartDrawer();
+}
+
+function renderCartDrawer(){
+  cartCountSpan.textContent = cartCount();
+  cartItemsList.innerHTML = '';
+  const items = Object.values(CART);
+  if(items.length===0){
+    cartItemsList.innerHTML = '<div style="color:#666;padding:12px">Your cart is empty — add something pretty ✨</div>';
+    cartTotalEl.textContent = '₹0';
+    return;
+  }
+  items.forEach(it=>{
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <img src="${it.product.img}" alt="${escapeHtml(it.product.name)}">
+      <div style="flex:1">
+        <div style="font-weight:700">${escapeHtml(it.product.name)}</div>
+        <div style="color:#666">₹${it.product.price} × ${it.qty}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <div class="cart-controls">
+          <button class="qty-btn" onclick="changeQty('${it.product.id}',1)">+</button>
+          <button class="qty-btn" onclick="changeQty('${it.product.id}',-1)">−</button>
+        </div>
+        <div style="font-weight:700">₹${it.product.price * it.qty}</div>
+        <button class="btn ghost" style="margin-top:8px" onclick="removeFromCart('${it.product.id}')">Remove</button>
+      </div>
+    `;
+    cartItemsList.appendChild(div);
+  });
+  cartTotalEl.textContent = '₹' + cartTotal();
+}
+
+/* cart drawer open/close */
+openCartBtn.addEventListener('click', ()=>{
+  cartDrawer.classList.toggle('open');
+  if(cartDrawer.classList.contains('open')) renderCartDrawer();
+});
+clearCartBtn.addEventListener('click', ()=>{
+  if(confirm('Clear cart?')){ CART = {}; saveCart(); renderCartDrawer(); }
+});
+checkoutBtn.addEventListener('click', ()=> {
+  location.hash = 'checkout';
+  cartDrawer.classList.remove('open');
+});
+
+/* ------------------ Checkout flow ------------------ */
+function renderCheckout(){
+  let itemsHtml = '';
+  const items = Object.values(CART);
+  if(items.length===0){
+    app.innerHTML = `<div class="checkout"><h2>Checkout</h2><p>Your cart is empty. Add items before checking out.</p></div>`;
+    return;
+  }
+  itemsHtml = items.map(it=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee"><div>${escapeHtml(it.product.name)} × ${it.qty}</div><div>₹${it.product.price*it.qty}</div></div>`).join('');
+  const total = cartTotal();
+  app.innerHTML = `
+    <div class="checkout">
+      <h2>Checkout</h2>
+      <div style="margin-bottom:12px">${itemsHtml}<div style="padding-top:8px;font-weight:800">Total: ₹${total}</div></div>
+      <form id="checkoutForm">
+        <label>Full name<input name="name" required></label>
+        <label>Phone<input name="phone" required></label>
+        <label>Address<textarea name="address" rows="3" required></textarea></label>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn" type="submit">Place order (Demo)</button>
+          <button class="btn ghost" type="button" onclick="location.hash='home'">Continue shopping</button>
+        </div>
+      </form>
+    </div>
+  `;
+  document.getElementById('checkoutForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const fm = new FormData(this);
+    const order = {
+      name: fm.get('name'),
+      phone: fm.get('phone'),
+      address: fm.get('address'),
+      items: Object.values(CART),
+      total: cartTotal()
+    };
+    // demo: show order summary and clear cart
+    alert('Order received (demo):\\n' + JSON.stringify(order, null, 2));
+    CART = {}; saveCart(); renderCartDrawer();
+    location.hash = 'home';
+  });
+}
+
+/* ------------------ Utilities & small features ------------------ */
+function showCartBriefToast(text){
+  // tiny non-blocking visual (uses cart button flash)
+  const btn = openCartBtn;
+  btn.animate([{transform:'scale(1)'},{transform:'scale(0.98)'},{transform:'scale(1)'}],{duration:300});
+  // update count
+  cartCountSpan.textContent = cartCount();
+}
+
+function escapeHtml(str){ return String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+function capitalize(s){ return s[0].toUpperCase()+s.slice(1) }
+
+/* ------------------ Search handling ------------------ */
+searchInput.addEventListener('input', ()=>{
+  // We simply re-render current route with the query applied
+  render();
+});
+
+/* ------------------ Hash change handling (routing) ------------------ */
+window.addEventListener('hashchange', render);
+document.querySelectorAll('.navlink').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    e.preventDefault();
+    const route = a.dataset.route;
+    location.hash = route;
+  });
+});
+
+/* ------------------ Init ------------------ */
+function init(){
+  // set default hash if empty
+  if(!location.hash) location.hash = 'home';
+  render();
+  renderCartDrawer();
+}
+init();
+
+/* keyboard escape to close modal */
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ closeModal(); cartDrawer.classList.remove('open'); }});
+</script>
+</body>
+</html>
+
+
+
